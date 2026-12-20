@@ -25,8 +25,8 @@ TOOL_MENU = [
             "description":  "Search se mile link ka poora page parhta hai. Jab search ka khulasa kaafi na ho tab use karo",
             "parameters": {
                 "type": "object",
-                "properties": {"url": {"type": "string"}},
-                "required": ["url"]
+                "properties": {"url": {"type": "string"}, "query": {"type": "string", "description": "Page mein kya dhoondna hai, English mein"}},
+                "required": ["url", "query"]
             }
         }
      }   
@@ -63,7 +63,7 @@ def run_agent(question, history):
 
                 if call.function.name == "read_page":
                     print("Page parh raha hoon:", args["url"])
-                    result = read_page(args["url"])
+                    result = read_page(args["url"], args["query"])
                 else:
                     print("Dhoond raha hoon:", args["query"])
                     for r in web_search(args["query"]):
