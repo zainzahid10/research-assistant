@@ -17,7 +17,7 @@ def best_chunks(text, query, top = 4):
     query_vector = list(model.embed([query]))[0]
 
     scores = [query_vector @ v for v in vectors]
-    ranking = sorted(range(len(chunks)), key = lambda i: scores[i], reversed= True)
+    ranking = sorted(range(len(chunks)), key = lambda i: scores[i], reverse = True)
 
     print("Kul tukre:", len(chunks), "| Chune gaye:", ranking[:top])
 

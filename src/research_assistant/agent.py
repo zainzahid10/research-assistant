@@ -71,6 +71,7 @@ def run_agent(question, history):
                         result += f"[{len(sources)}] {r['title']}\nLink: {r['url']}\n{r['content']}\n\n"
 
             except Exception as e:
+                print("TOOL ERROR: ", e)
                 result = f"Error: {e}"
             
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
